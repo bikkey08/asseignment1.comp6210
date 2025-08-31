@@ -1,0 +1,85 @@
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #000000da;  
+  color: #ecfff9;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size:x-large;
+}
+
+
+.app {
+  text-align: center;
+  background: #2c7873;   /* deep teal panel */
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.3);
+}
+
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #ecfff9;  
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #1c7159;  
+}
+
+
+p{
+  color: #25292a;
+}
+
+button {
+  background: #f9a825;   
+  border: none;
+  padding: 0.7rem 1.2rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: #ff7043;  
+}
+
+.scp-card {
+  background: #b4ecec9a;  
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin: 1rem auto;
+  max-width: 600px;
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+
+.scp-item {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #fefae0;  
+}
+
+.scp-class {
+  margin: 0.5rem 0 1rem;
+  font-size: 1.2rem;
+  color: #000000a0;  
+}
+
+.scp-card p {
+  margin: 0.5rem 0;
+  line-height: 1.4;
+}
+
+

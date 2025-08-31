@@ -1,0 +1,269 @@
+/* src/index.css */
+
+/* -------------------------
+   Minimal reset / box-sizing
+   ------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+:root{
+  /* color system */
+  --bg: #0f1724;            /* page background */
+  --surface: #0b1220;       /* main surface */
+  --muted: #94a3b8;         /* muted text */
+  --text: #e6eef8;          /* main text */
+  --accent: #6ee7b7;        /* accent color */
+  --accent-2: #60a5fa;
+  --glass: rgba(255,255,255,0.04);
+
+  /* spacing / layout */
+  --gap: 1rem;
+  --radius: 12px;
+  --container-width: 1100px;
+
+  /* typography */
+  --base-font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --base-size: 16px;
+}
+
+/* -------------------------
+   Base body + root
+   ------------------------- */
+body {
+  font-family: var(--base-font);
+  font-size: var(--base-size);
+  color: var(--text);
+  background:
+    linear-gradient(180deg, rgba(0, 66, 232, 0.85), rgba(4,6,9,0.95)),
+    radial-gradient(800px 400px at 10% 10%, rgba(96,165,250,0.06), transparent 10%),
+    linear-gradient(120deg, rgba(110,231,183,0.02), transparent 30%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+  line-height: 1.45;
+  padding: 2.5rem 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+/* center container */
+.container {
+  width: min(var(--container-width), 100%);
+  margin: 0 auto;
+}
+
+/* main app root */
+#root, .app {
+  width: 100%;
+}
+
+/* -------------------------
+   Header / nav
+   ------------------------- */
+.header {
+  display: flex;
+  gap: var(--gap);
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.brand .logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  display: inline-grid;
+  place-items: center;
+  color: #07122a;
+  font-weight: 800;
+}
+
+/* navigation (simple) */
+.nav {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+}
+.nav a {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  padding: .35rem .6rem;
+  border-radius: 8px;
+  transition: all .16s ease;
+}
+.nav a:hover {
+  color: var(--text);
+  background: rgba(255,255,255,0.02);
+}
+
+/* -------------------------
+   Cards / panels
+   ------------------------- */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 6px 20px rgba(2,6,10,0.5);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+
+/* nice glassy panel */
+.panel-glass {
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+  border-radius: 14px;
+  padding: 1.25rem;
+  backdrop-filter: blur(6px) saturate(110%);
+  border: 1px solid rgba(255,255,255,0.04);
+}
+
+/* utility for grid of cards */
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+@media (max-width: 1000px) {
+  .grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 640px) {
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* -------------------------
+   Headings & text
+   ------------------------- */
+h1, h2, h3 {
+  color: var(--text);
+  margin-bottom: .35rem;
+  line-height: 1.15;
+}
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; }
+.lead { color: var(--muted); font-weight: 500; }
+
+/* small helper */
+.kv { font-size: .9rem; color: var(--muted); }
+
+/* -------------------------
+   Buttons + inputs
+   ------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .55rem .9rem;
+  border-radius: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, box-shadow .12s ease;
+  border: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #04212b;
+  box-shadow: 0 6px 18px rgba(38,65,83,0.16);
+}
+.btn:active { transform: translateY(1px); }
+.btn.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,0.04);
+  font-weight: 600;
+  box-shadow: none;
+}
+.btn.ghost {
+  background: transparent;
+  color: var(--muted);
+  border: none;
+  box-shadow: none;
+}
+
+/* forms */
+.input {
+  width: 100%;
+  padding: .6rem .75rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+  color: var(--text);
+  outline: none;
+  font-size: .95rem;
+}
+.input:focus {
+  box-shadow: 0 6px 18px rgba(96,165,250,0.06);
+  border-color: rgba(96,165,250,0.16);
+}
+
+/* small form row */
+.form-row {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+}
+
+/* -------------------------
+   Small components
+   ------------------------- */
+.badge {
+  display: inline-block;
+  padding: .25rem .45rem;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+}
+
+/* subtle divider */
+.divider {
+  height: 1px;
+  background: rgba(255,255,255,0.03);
+  margin: 1rem 0;
+}
+
+/* footer */
+.footer {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  text-align: center;
+  font-size: .9rem;
+}
+
+/* small helpers */
+.center { display: flex; align-items: center; justify-content: center; }
+.stack { display: flex; flex-direction: column; gap: .6rem; }
+.row { display: flex; gap: .6rem; align-items: center; }
+
+/* accessible focus ring */
+:focus { outline: 3px solid rgba(96,165,250,0.12); outline-offset: 2px; }
+
+/* -------------------------
+   Example: default app shell
+   ------------------------- */
+.app-shell {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
